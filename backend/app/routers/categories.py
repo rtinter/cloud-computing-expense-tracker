@@ -81,6 +81,6 @@ def replace_category(category_id: int, category: CategoryCreate):
 )
 def delete_category(category_id: int):
     """Delete a category by its id; its expenses become uncategorized."""
-    if not categories_repo.delete_category(category_id):
+    if categories_repo.delete_category(category_id) is None:
         raise HTTPException(status_code=404, detail=f"Category {category_id} not found")
     expenses_repo.unassign_category(category_id)
