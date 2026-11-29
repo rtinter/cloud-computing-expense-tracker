@@ -1,11 +1,13 @@
 from app.models import Category, CategoryCreate
 
-next_id = 4
+next_id = 6
 
 categories: list[Category] = [
     Category(id=1, name="Groceries"),
     Category(id=2, name="Rent"),
-    Category(id=3, name="Transport"),
+    Category(id=3, name="Car"),
+    Category(id=4, name="Insurance"),
+    Category(id=5, name="Streaming"),
 ]
 
 

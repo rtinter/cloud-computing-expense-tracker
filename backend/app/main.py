@@ -1,11 +1,15 @@
 from fastapi import FastAPI
 
-from app.routers import categories
+from app.routers import categories, expenses
 
 tags_metadata = [
     {
         "name": "categories",
         "description": "Create, read, update, and delete expense categories.",
+    },
+    {
+        "name": "expenses",
+        "description": "Record expenses and assign them to a category.",
     },
 ]
 
@@ -17,3 +21,4 @@ app = FastAPI(
 )
 
 app.include_router(categories.router, prefix="/categories", tags=["categories"])
+app.include_router(expenses.router, prefix="/expenses", tags=["expenses"])

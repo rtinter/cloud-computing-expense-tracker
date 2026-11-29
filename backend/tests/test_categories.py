@@ -5,7 +5,7 @@ client = TestClient(app)
 
 
 def test_list_categories_returns_seed_data():
-    """The seed data contains exactly three categories."""
+    """The seed data contains exactly five categories."""
     response = client.get("/categories/")
     assert response.status_code == 200
-    assert len(response.json()) == 3
+    assert len(response.json()) == 5
