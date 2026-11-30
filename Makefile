@@ -17,4 +17,4 @@ reset-db:
 	docker compose up -d --build
 
 lint:
-	docker compose run --rm --no-deps tests ruff check .
+	docker compose run --rm --build --no-deps tests ruff check .

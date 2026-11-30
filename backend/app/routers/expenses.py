@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 
 from app.models import Expense, ExpenseCreate
 from app.repositories import categories as categories_repo
@@ -10,12 +10,16 @@ router = APIRouter()
 @router.get(
     "/",
     response_model=list[Expense],
-    summary="List all expenses",
-    response_description="All stored expenses",
+    summary="List expenses",
+    response_description="All stored expenses or those of one category",
 )
-def get_expenses():
-    """Return all expenses."""
-    return expenses_repo.list_expenses()
+def get_expenses(
+    category_id: int | None = Query(
+        None, description="Only return expenses of this category"
+    ),
+):
+    """Return all expenses, optionally only those of one category."""
+    return expenses_repo.list_expenses(category_id)
 
 
 @router.get(

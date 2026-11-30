@@ -4,11 +4,15 @@ from app.database import connect
 from app.models import Expense, ExpenseCreate
 
 
-def list_expenses() -> list[Expense]:
-    """Return all stored expenses."""
+def list_expenses(category_id: int | None = None) -> list[Expense]:
+    """Return all stored expenses or only those of the given category."""
     with connect() as conn:
         cursor = conn.cursor(row_factory=class_row(Expense))
-        return cursor.execute("SELECT * FROM expense ORDER BY id").fetchall()
+        if category_id is None:
+            return cursor.execute("SELECT * FROM expense ORDER BY id").fetchall()
+        return cursor.execute(
+            "SELECT * FROM expense WHERE category_id = %s ORDER BY id", (category_id,)
+        ).fetchall()
 
 
 def find_expense_by_id(expense_id: int) -> Expense | None:
