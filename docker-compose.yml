@@ -24,14 +24,26 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  db-test:
+    image: postgres:18-alpine
+    env_file: .env
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+    profiles: [test]
+
   tests:
     build:
       context: ./backend
       target: test
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db-test:5432/${POSTGRES_DB}
     depends_on:
-      db:
+      db-test:
         condition: service_healthy
     profiles: [test]
 

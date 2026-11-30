@@ -86,5 +86,5 @@ def replace_expense(expense_id: int, expense: ExpenseCreate):
 )
 def delete_expense(expense_id: int):
     """Delete an expense by its id."""
-    if not expenses_repo.delete_expense(expense_id):
+    if expenses_repo.delete_expense(expense_id) is None:
         raise HTTPException(status_code=404, detail=f"Expense {expense_id} not found")

@@ -7,6 +7,7 @@ stop:
 
 test:
 	docker compose run --rm --build tests
+	docker compose rm --stop --force -v db-test
 
 logs:
 	docker compose logs -f api
@@ -16,4 +17,4 @@ reset-db:
 	docker compose up -d --build
 
 lint:
-	docker compose run --rm tests ruff check .
+	docker compose run --rm --no-deps tests ruff check .
