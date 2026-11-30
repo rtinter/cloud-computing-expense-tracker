@@ -15,7 +15,7 @@ class CategoryBase(BaseModel):
 
 
 class CategoryCreate(CategoryBase):
-    """Payload a client sends to create or update a category."""
+    """Payload a client sends to create or replace a category."""
 
 
 class Category(CategoryBase):
