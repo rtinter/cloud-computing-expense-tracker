@@ -5,3 +5,6 @@ __pycache__/
 .env
 .DS_Store
 presentations_and_resources
+data/*
+*.csv
+!data/sample_bank_export.csv
