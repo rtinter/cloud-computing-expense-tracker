@@ -1,6 +1,6 @@
 -r requirements.txt
-fastapi[standard]
-pytest
-httpx
-pandas
-ruff
+fastapi[standard]==0.165.0
+pytest==9.2.0
+httpx==0.29.0
+pandas==3.1.2
+ruff==0.17.6

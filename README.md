@@ -39,8 +39,9 @@ Stop with `make stop` (`docker compose down`). The data is kept in a Docker volu
 | GET    | `/categories/{id}` | Get one category                                 |
 | POST   | `/categories/`     | Create a category                                |
 | PUT    | `/categories/{id}` | Rename a category                                |
-| DELETE | `/categories/{id}` | Delete a category, its expenses keep no category |
-| GET    | `/expenses/`       | List expenses, optional list expenses of one category`?category_id=`         |
+| DELETE | `/categories/{id}` | Delete a category, expenses with it change to category = null |
+| GET    | `/expenses/`       | List expenses, optional `?category_id=`          |
+| GET    | `/expenses/summary` | Total amount per category, highest first         |
 | GET    | `/expenses/{id}`   | Get one expense                                  |
 | POST   | `/expenses/`       | Create an expense                                |
 | PUT    | `/expenses/{id}`   | Replace an expense                               |
