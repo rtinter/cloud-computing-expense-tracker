@@ -46,7 +46,7 @@ def replace_expense(expense_id: int, expense: ExpenseCreate) -> Expense | None:
             "payee = %(payee)s, description = %(description)s, "
             "category_id = %(category_id)s "
             "WHERE id = %(id)s RETURNING *",
-            expense.model_dump() | {"id": expense_id},
+            {**expense.model_dump(), "id": expense_id},
         ).fetchone()
 
 
