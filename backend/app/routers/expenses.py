@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Query
 
-from app.models import Expense, ExpenseCreate
+from app.models import CategoryTotal, Expense, ExpenseCreate
 from app.repositories import categories as categories_repo
 from app.repositories import expenses as expenses_repo
 
@@ -20,6 +20,17 @@ def get_expenses(
 ):
     """Return all expenses, optionally only those of one category."""
     return expenses_repo.list_expenses(category_id)
+
+
+@router.get(
+    "/summary",
+    response_model=list[CategoryTotal],
+    summary="Sum expenses per category",
+    response_description="The total amount per category, highest first",
+)
+def get_summary():
+    """Return how much was spent in each category."""
+    return expenses_repo.sum_by_category()
 
 
 @router.get(

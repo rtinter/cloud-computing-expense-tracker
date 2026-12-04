@@ -119,3 +119,34 @@ def test_delete_category_uncategorizes_expenses():
     body = response.json()
     assert response.status_code == 200
     assert body["category_id"] is None
+
+
+def test_summary_sums_expenses_per_category():
+    """Expenses of the same category are added up, highest total first."""
+    client.post("/expenses/", json={**REWE, "amount": "20.00"})
+    client.post("/expenses/", json={**REWE, "amount": "5.50"})
+    client.post("/expenses/", json={**REWE, "amount": "10.00", "category_id": 5})
+    response = client.get("/expenses/summary")
+    body = response.json()
+    assert response.status_code == 200
+    assert body == [
+        {"category": "Groceries", "total": "25.50"},
+        {"category": "Streaming", "total": "10.00"},
+    ]
+
+
+def test_summary_lists_uncategorized_expenses():
+    """Expenses without a category appear with category null."""
+    client.post("/expenses/", json={**REWE, "category_id": None})
+    response = client.get("/expenses/summary")
+    body = response.json()
+    assert response.status_code == 200
+    assert body == [{"category": None, "total": "20.99"}]
+
+
+def test_summary_is_empty_without_expenses():
+    """Without expenses the summary is an empty list."""
+    response = client.get("/expenses/summary")
+    body = response.json()
+    assert response.status_code == 200
+    assert body == []

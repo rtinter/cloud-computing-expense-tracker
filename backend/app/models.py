@@ -61,3 +61,12 @@ class Expense(ExpenseBase):
     """Expense as returned by the API, including its assigned id."""
 
     id: int = Field(description="Unique expense id, assigned by the server")
+
+
+class CategoryTotal(BaseModel):
+    """Sum of all expenses in one category."""
+
+    category: str | None = Field(
+        description="Category name, or null for uncategorized expenses"
+    )
+    total: Decimal = Field(description="Sum of the expenses in EUR")

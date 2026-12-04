@@ -1,7 +1,7 @@
 from psycopg.rows import class_row
 
 from app.database import connect
-from app.models import Expense, ExpenseCreate
+from app.models import CategoryTotal, Expense, ExpenseCreate
 
 
 def list_expenses(category_id: int | None = None) -> list[Expense]:
@@ -12,6 +12,17 @@ def list_expenses(category_id: int | None = None) -> list[Expense]:
             return cursor.execute("SELECT * FROM expense ORDER BY id").fetchall()
         return cursor.execute(
             "SELECT * FROM expense WHERE category_id = %s ORDER BY id", (category_id,)
+        ).fetchall()
+
+
+def sum_by_category() -> list[CategoryTotal]:
+    """Return the total amount per category, highest first."""
+    with connect() as conn:
+        cursor = conn.cursor(row_factory=class_row(CategoryTotal))
+        return cursor.execute(
+            "SELECT category.name AS category, SUM(expense.amount) AS total "
+            "FROM expense LEFT JOIN category ON category.id = expense.category_id "
+            "GROUP BY category.name ORDER BY total DESC"
         ).fetchall()
 
 

@@ -28,6 +28,7 @@ CATEGORY_BY_PAYEE = {
     "netflix": "Streaming",
     "spotify": "Streaming",
     "insurance": "Insurance",
+    "krankenkasse": "Insurance",
     "property": "Rent",
 }
 
