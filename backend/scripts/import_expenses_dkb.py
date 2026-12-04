@@ -20,7 +20,7 @@ COLUMN_PURPOSE = "Verwendungszweck"
 COLUMN_TYPE = "Umsatztyp"
 COLUMN_AMOUNT = "Betrag (\u20ac)"
 
-CATEGORY_BY_PAYEE = {
+CATEGORY_MAP = {
     "rewe": "Groceries",
     "aldi": "Groceries",
     "mensa": "Groceries",
@@ -30,6 +30,7 @@ CATEGORY_BY_PAYEE = {
     "insurance": "Insurance",
     "krankenkasse": "Insurance",
     "property": "Rent",
+    "miete": "Rent",
 }
 
 
@@ -62,10 +63,10 @@ def parse_date(text: str) -> str:
     return datetime.strptime(text, "%d.%m.%y").date().isoformat()
 
 
-def find_category_name(payee: str) -> str | None:
-    """Return the category for a payee or None if no keyword matches."""
-    for keyword, category_name in CATEGORY_BY_PAYEE.items():
-        if keyword in payee.lower():
+def find_category_name(text: str) -> str | None:
+    """Return the category of the first keyword found in the text, or None."""
+    for keyword, category_name in CATEGORY_MAP.items():
+        if keyword in text.lower():
             return category_name
     return None
 
@@ -76,12 +77,15 @@ def main() -> None:
     categories = httpx.get(f"{API_URL}/categories/").json()
     category_ids = {category["name"]: category["id"] for category in categories}
     for index, row in enumerate(expenses.to_dict("records")):
+        category_name = find_category_name(row[COLUMN_PAYEE])
+        if category_name is None:
+            category_name = find_category_name(row[COLUMN_PURPOSE])
         expense = {
             "amount": parse_amount(row[COLUMN_AMOUNT]),
             "spent_on": parse_date(row[COLUMN_DATE]),
             "payee": row[COLUMN_PAYEE],
             "description": row[COLUMN_PURPOSE],
-            "category_id": category_ids.get(find_category_name(row[COLUMN_PAYEE])),
+            "category_id": category_ids.get(category_name),
         }
         httpx.post(f"{API_URL}/expenses/", json=expense).raise_for_status()
         print(f"{index}: {expense} imported.")

@@ -83,9 +83,9 @@ python backend/scripts/import_expenses_dkb.py data/sample_bank_export.csv
 python backend/scripts/export_expenses.py data/expenses_export.csv
 ```
 
-- The import reads a DKB export, keeps only booked outgoing payments, converts dates
-  and amounts, assigns categories by payee keywords and sends each expense to
-  `POST /expenses/`.
+- The import reads a DKB export amd only keeps booked outgoing payments.
+- It converts dates and amounts, assigns categories by keywords in the payee and then in the purpose column. 
+- It sends each expense to `POST /expenses/`.
 - The export writes all expenses, with their category name, into a CSV file.
 - `data/sample_bank_export.csv` contains made-up data in the DKB format. Other CSV
   exports in `data/` are ignored by git.
