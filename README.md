@@ -5,6 +5,23 @@ Bank exports (currently only DKB CSV) can be imported and all expenses can be ex
 
 Built with FastAPI and PostgreSQL, running in Docker Compose.
 
+## Project structure
+
+```
+backend/
+  app/
+    main.py            app setup and routers
+    models.py          Pydantic models
+    database.py        database connection
+    routers/           HTTP endpoints
+    repositories/      SQL queries
+  tests/               pytest tests
+  scripts/             import and export scripts
+  Dockerfile           stages: base, test, production
+db/init.sql            tables and seed categories
+docker-compose.yml     db, api, and the test services
+```
+
 ## Requirements
 
 - Docker with Docker Compose
@@ -89,20 +106,3 @@ python backend/scripts/export_expenses.py data/expenses_export.csv
 - The export writes all expenses, with their category name, into a CSV file.
 - `data/sample_bank_export.csv` contains made-up data in the DKB format. Other CSV
   exports in `data/` are ignored by git.
-
-## Project structure
-
-```
-backend/
-  app/
-    main.py            app setup and routers
-    models.py          Pydantic models
-    database.py        database connection
-    routers/           HTTP endpoints
-    repositories/      SQL queries
-  tests/               pytest tests
-  scripts/             import and export scripts
-  Dockerfile           stages: base, test, production
-db/init.sql            tables and seed categories
-docker-compose.yml     db, api, and the test services
-```
